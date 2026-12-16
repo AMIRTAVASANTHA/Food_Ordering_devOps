@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash, ses
 import sqlite3
 from pathlib import Path
 from datetime import datetime
+import os
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "food_ordering.db"
@@ -251,6 +252,9 @@ def logout():
     flash("You have been signed out.", "success")
     return redirect(url_for("home"))
 
-if __name__ == "__main__":
-    init_db()
-    app.run(debug=True, port=5000)
+init_db()
+if __name__=="__main__";
+    app.run(
+    host="0.0.0.0",
+    port=int(os.environ.get("PORT",5000)),
+    debug=False)
